@@ -1,0 +1,15 @@
+name: Refresh blog on article changes
+on:
+  workflow_dispatch:
+  issues:
+    types: [opened, edited, closed, reopened, deleted, labeled, unlabeled, transferred]
+permissions: {}
+jobs:
+  refresh:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger static generation
+        env:
+          GH_TOKEN: ${{ secrets.G_T }}
+        run: gh workflow run build-static.yml --repo xcouturecc/coutureone.github.io --ref main
