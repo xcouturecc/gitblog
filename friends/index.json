@@ -1,0 +1,17 @@
+{
+  "friends": [
+    {
+      "avatar": "friend.bacf93d2e828166de5c0.webp",
+      "desc": "yihong的记录",
+      "link": "https://blog.yihong0618.me/",
+      "name": "yihong0618"
+    },
+    {
+      "avatar": "friend.119264a182fe0f1d8962.webp",
+      "desc": "麻叔的tips",
+      "link": "https://mrasong.com/",
+      "name": "mrasong"
+    }
+  ],
+  "version": 1
+}

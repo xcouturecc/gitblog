@@ -2,3 +2,4 @@ PyGithub==1.59.1
 feedgen
 marko
 markdown
+Pillow==11.3.0

@@ -13,7 +13,15 @@ on:
       - master
     paths:
       - main.py
+      - friend_avatars.py
       - requirements.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gitblog-sync
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -21,9 +29,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
@@ -36,6 +46,9 @@ jobs:
           source venv/bin/activate
           pip install -r requirements.txt
 
+      - name: Test friend approval
+        run: venv/bin/python -m unittest discover -s tests
+
       - name: Generate new md
         run: |
           source venv/bin/activate
@@ -45,6 +58,8 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add README.md feed.xml backup/*.md
-          git commit -m 'update new blog' || echo "nothing to commit"
-          git push || echo "nothing to push"
+          git add README.md feed.xml backup/*.md friends/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update blog and approved friend directory'
+            git push
+          fi

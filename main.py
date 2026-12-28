@@ -3,12 +3,15 @@ import argparse
 import os
 import re
 from html import escape as html_escape
+from urllib.parse import urlsplit
 
 import markdown
 from feedgen.feed import FeedGenerator
 from github import Github
 from lxml.etree import CDATA
 from marko.ext.gfm import gfm as marko
+
+from friend_avatars import MANUAL_ACCOUNTS, publish_friends
 
 BLOG_URL = os.getenv("BLOG_URL", "https://blog.xcouture.cc").rstrip("/")
 DEFAULT_BRANCH = os.getenv("DEFAULT_BRANCH", "master")
@@ -62,13 +65,9 @@ def is_me(issue, me):
 
 def is_hearted_by_me(comment, me):
     for reaction in comment.get_reactions():
-        if reaction.content == "heart" and reaction.user.login == me:
+        if reaction.content == "heart" and reaction.user and reaction.user.login == me:
             return True
     return False
-
-
-def is_friend_comment_approved(comment, me):
-    return comment.user.login == me or is_hearted_by_me(comment, me)
 
 
 def escape_table_cell(value):
@@ -104,7 +103,11 @@ def parse_friend_comment(body):
 
     if not info["name"] or not info["link"]:
         return None
-    if not re.match(r"^https?://", info["link"]):
+    try:
+        url = urlsplit(info["link"])
+        if not info["link"].startswith(("https://", "http://")) or not url.hostname:
+            return None
+    except ValueError:
         return None
     return info
 
@@ -121,37 +124,33 @@ def get_friends_issues(repo):
     issues = []
     seen = set()
 
+    # Incomplete reads must not replace the published directory with a partial list.
     if FRIENDS_ISSUE_NUMBER:
-        try:
-            issue = repo.get_issue(int(FRIENDS_ISSUE_NUMBER))
-            issues.append(issue)
-            seen.add(issue.number)
-        except Exception as e:
-            print(f"Cannot load friends issue #{FRIENDS_ISSUE_NUMBER}: {e}")
-
+        issue = repo.get_issue(int(FRIENDS_ISSUE_NUMBER))
+        issues.append(issue)
+        seen.add(issue.number)
     for label in FRIENDS_LABELS:
-        try:
-            for issue in repo.get_issues(labels=(label,)):
-                if issue.number not in seen:
-                    issues.append(issue)
-                    seen.add(issue.number)
-        except Exception as e:
-            print(f"Cannot load friends issues by label {label}: {e}")
+        for issue in repo.get_issues(labels=(label,)):
+            if issue.number not in seen:
+                issues.append(issue)
+                seen.add(issue.number)
     return issues
 
 
-def collect_friend_links(repo, me):
-    friend_rows = []
+def collect_friend_links(repo):
+    owner = repo.owner.login
+    entries = []
     friend_issues = get_friends_issues(repo)
     for issue in friend_issues:
         for comment in issue.get_comments():
-            if not is_friend_comment_approved(comment, me):
-                continue
             friend = parse_friend_comment(comment.body or "")
-            if not friend:
+            if not friend or not comment.user or not is_hearted_by_me(comment, owner):
                 continue
-            friend_rows.append(make_friend_table_row(friend))
-    return friend_issues, friend_rows
+            uid = comment.user.id
+            if comment.user.login == owner:
+                uid = MANUAL_ACCOUNTS.get(friend["link"].rstrip("/"))
+            entries.append((friend, uid))
+    return friend_issues, entries
 
 
 def render_friends_table(friend_rows):
@@ -449,7 +448,9 @@ def main(token, repo_name, issue_number=None, dir_name=BACKUP_DIR):
     user = login(token)
     me = get_me(user)
     repo = get_repo(user, repo_name)
-    friend_issues, friend_rows = collect_friend_links(repo, me)
+    friend_issues, entries = collect_friend_links(repo)
+    publish_friends(entries)
+    friend_rows = [make_friend_table_row(friend) for friend, _ in entries]
     friends_html = render_friends_table(friend_rows)
     sync_friends_issue(friend_issues, friends_html)
 
