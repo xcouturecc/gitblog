@@ -37,13 +37,15 @@
 </details>
 
 ## 最近更新
+- [2026](https://github.com/xcouturecc/gitblog/issues/58)--2026-12-31
 - [AI 真的给你带来价值了吗？](https://github.com/xcouturecc/gitblog/issues/56)--2026-12-18
 - [解决软路由WAN网卡接收漏包的问题](https://github.com/xcouturecc/gitblog/issues/55)--2026-12-14
 - [湘湖半马｜没有破 2，但我跑到了 2000 公里](https://github.com/xcouturecc/gitblog/issues/54)--2026-10-19
 - [ChatGPT接入中国Garmin](https://github.com/xcouturecc/gitblog/issues/53)--2026-09-28
-- [解决Excel加载项](https://github.com/xcouturecc/gitblog/issues/52)--2026-09-11
 ## Agent
 - [Hermes 踩坑](https://github.com/xcouturecc/gitblog/issues/40)--2026-05-28
+## 2026
+- [2026](https://github.com/xcouturecc/gitblog/issues/58)--2026-12-31
 ## About Me
 - [关于我](https://github.com/xcouturecc/gitblog/issues/6)--2025-01-09
 - [关于MosDNS没有轮转机制解决方案](https://github.com/xcouturecc/gitblog/issues/47)--2026-07-13

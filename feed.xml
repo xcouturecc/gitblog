@@ -1,5 +1,38 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom"><id>https://blog.xcouture.cc</id><title>Couture's Blog</title><updated>2026-12-18T02:18:43+00:00</updated><link href="https://blog.xcouture.cc"/><link href="https://raw.githubusercontent.com/xcouturecc/gitblog/master/feed.xml" rel="self"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><entry><id>https://blog.xcouture.cc/#/posts/56</id><title>AI 真的给你带来价值了吗？</title><updated>2026-12-18T02:18:43+00:00</updated><content type="html"><![CDATA[<p>最近自己使用 ChatGPT 有点过于疯狂了。特别是在折腾家庭网络这件事情上，基本上已经到了全权托管的程度。我只需要拿着手机，远程告诉它我想要实现什么功能、遇到了什么问题，剩下的事情就交给它去处理了。
+<feed xmlns="http://www.w3.org/2005/Atom"><id>https://blog.xcouture.cc</id><title>Couture's Blog</title><updated>2026-12-31T13:41:54+00:00</updated><link href="https://blog.xcouture.cc"/><link href="https://raw.githubusercontent.com/xcouturecc/gitblog/master/feed.xml" rel="self"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><entry><id>https://blog.xcouture.cc/#/posts/58</id><title>2026</title><updated>2026-12-31T13:41:54+00:00</updated><content type="html"><![CDATA[<p>今天是 2026 年的最后一天，还是决定写点东西，记录一下这一年。
+　　其实今年发生了不少事情，但真要回顾起来，印象最深的依然是跑步和 AI。</p>
+<h2>关于跑步</h2>
+<p>去年写总结的时候，距离累计跑量 1000 公里还差 140 多公里。今年 8 月份就已经完成了 1000 公里的年度跑量。
+　　10 月 18 日，湘湖半马，2:07:03。虽然没有达到赛前破二的目标，但刷新了自己的 PB，累计跑量也达到了 2000 公里。
+　　之后的桐庐半马，1:57:54，终于实现了半马破二。
+　　当然，代价就是髂胫束的问题一直没能彻底解决。跑几公里就不舒服，休息几天，觉得恢复了，再去跑，然后又不舒服。如此反复。
+　　年底这段时间基本没怎么跑步，说不着急肯定是假的。但换一个角度看，从刚开始跑步到现在，一年多的时间，能跑完半马并且破二，我已经很开心了。跑步这件事，我应该还会一直坚持下去，所以也没必要急于这几个月。</p>
+<h2>关于 AI 和技术</h2>
+<p>今年在 AI 上花费的时间应该是最多的。
+　　从最初使用 AI 解决一些日常问题，到后来尝试借助 AI 开发自己的应用，这中间的变化还是挺大的。
+　　维护了自己的博客和 Running Page，折腾了不少服务器和网络配置，也尝试将 Garmin 的运动数据接入 ChatGPT。年底还做了一个叫「破三」的跑步 App，目前已经能够导入 FIT 文件、安排训练计划，以及对比计划和实际完成情况。
+　　虽然还有很多地方需要完善，但能够按照自己的想法做出一个自己想用的 App，这件事本身就挺有意思的。
+　　我依然对 AI 的发展充满期待，也很好奇一年之后，自己又能借助 AI 做出些什么。</p>
+<h2>关于工作和生活</h2>
+<p>27 岁了。
+　　今年有很长一段时间，我都在思考自己未来到底想过怎样的生活。
+　　我对目前的状态并不满意，无论是收入，还是个人的发展。
+　　我也问过自己，如果五年之后，我依然过着和现在一样的生活，我能接受吗？
+　　应该是不能的。
+　　回过头来看，自己确实在很多事情上花费了时间，但没有在某一件事情上投入足够多的时间。
+　　这一点，希望明年能够有所改变。</p>
+<h2>2027</h2>
+<p>明年还是有几件比较想完成的事情。
+　　首先是把腿养好，恢复正常跑步。至于半马成绩能不能继续提高，等恢复之后再说。
+能不能拿下自己想要的证书努力试试。
+　　博客也会继续更新，毕竟过一段时间再回头看自己以前写的东西，还是挺有意思的。有些当时觉得很重要的事情，现在已经不怎么在意了；有些当时随手记录的东西，现在反而觉得很值得纪念。
+　　至于其他的，暂时也没有想得太清楚。
+　　2026 年就这样结束了。
+　　这一年虽然有很多事情没有达到自己的预期，但相比去年的自己，还是有一些进步的。
+　　希望明年的自己也是如此。</p>
+<h2>特别感谢</h2>
+<p>@mrasong @WuLongMiTaoLaiYiDa @yihong0618 分别是 麻叔、蜜桃哥、洪哥</p>
+]]></content><link href="https://blog.xcouture.cc/#/posts/58"/><category term="2026"/><published>2026-12-31T13:41:54+00:00</published></entry><entry><id>https://blog.xcouture.cc/#/posts/56</id><title>AI 真的给你带来价值了吗？</title><updated>2026-12-18T02:18:43+00:00</updated><content type="html"><![CDATA[<p>最近自己使用 ChatGPT 有点过于疯狂了。特别是在折腾家庭网络这件事情上，基本上已经到了全权托管的程度。我只需要拿着手机，远程告诉它我想要实现什么功能、遇到了什么问题，剩下的事情就交给它去处理了。
 　　从排查问题、分析日志，到修改配置、验证结果，整个过程甚至都不需要我打开电脑。不得不承认，这种感觉真的很爽。而且，交给它的问题，最后基本上也都解决了。但最近我开始思考一个问题。</p>
 <p><strong>AI 真的给我带来价值了吗？</strong></p>
 <h3>我好像越来越不会折腾了</h3>
